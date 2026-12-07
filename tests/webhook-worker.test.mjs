@@ -147,8 +147,8 @@ test(
               const input = await request.json();
               assert.equal(request.method, "POST");
               assert.ok([
-                "https://meet.google.com/abc-defg-hij",
-                "https://meet.google.com/abc-defg-xyz",
+                "https://meet.google.com/qhv-rnzw-ktp",
+                "https://meet.google.com/qhv-rnzw-xyz",
               ].includes(input.meeting_link));
               assert.equal(input.audio_required, true);
               if (input.meeting_link.endsWith("xyz")) {
@@ -485,7 +485,7 @@ test(
       const { state: webhookState } = JSON.parse(webhookBody);
       const sendPath = "/api/meetstream/bots";
       const sendInput = {
-        meetingLink: "https://meet.google.com/abc-defg-hij",
+        meetingLink: "https://meet.google.com/qhv-rnzw-ktp",
         requestId: crypto.randomUUID(),
       };
       await call(sendPath, "POST", sendInput, "", 401);
@@ -522,7 +522,7 @@ test(
         await call(sendPath, "POST", { ...sendInput, requestId: crypto.randomUUID(), settings }, admin, 400);
       }
       const customInput = {
-        meetingLink: "https://meet.google.com/abc-defg-xyz",
+        meetingLink: "https://meet.google.com/qhv-rnzw-xyz",
         requestId: crypto.randomUUID(),
         settings: {
           name: "Engineering Notes",
